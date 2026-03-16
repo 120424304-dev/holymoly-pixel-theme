@@ -1,0 +1,359 @@
+{% comment %}
+  HolyMoly Pixel Landing Page Section
+{% endcomment %}
+
+{{ 'holy-landing.css' | asset_url | stylesheet_tag }}
+
+<div id="holy-landing">
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="pixel-grid" id="pixelGrid"></div>
+    <div class="loader-text">ASSEMBLING BEADS...</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="holy-hero">
+    <div class="bg-grid"></div>
+    <div class="bead" style="--i:0"></div>
+    <div class="bead" style="--i:1"></div>
+    <div class="bead" style="--i:2"></div>
+    <div class="bead" style="--i:3"></div>
+    <div class="bead" style="--i:4"></div>
+    <div class="bead" style="--i:5"></div>
+
+    <div class="hero-content">
+      <h1 class="glitch" data-text="HOLY MOLY!">HOLY MOLY!</h1>
+      <p class="subtitle">✦ HANDMADE PIXEL ART ✦</p>
+      
+      <div class="mascot-box" id="mascotBox">
+        <div class="mascot" id="mascot">
+          <div class="mascot-inner">👾</div>
+          <div class="mascot-shine"></div>
+        </div>
+        <div class="mascot-shadow"></div>
+      </div>
+
+      <div class="btn-group">
+        <a href="/collections/all" class="pixel-btn primary">
+          <span class="icon">🎮</span>
+          <span>EXPLORE SHOP</span>
+        </a>
+        <a href="/pages/custom" class="pixel-btn secondary">
+          <span class="icon">✨</span>
+          <span>CUSTOM ORDER</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-hint" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+      <span>SCROLL</span>
+      <div class="arrow"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="holy-section" id="features">
+    <div class="section-header">
+      <span class="label">★ WHY CHOOSE US ★</span>
+      <h2>POWER-UPS</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card" onclick="this.classList.add('clicked');setTimeout(()=>this.classList.remove('clicked'),200)">
+        <div class="feature-icon"><span>✋</span></div>
+        <h3>HANDCRAFTED</h3>
+        <p>1000+ beads placed by skilled pixel artists</p>
+      </div>
+      <div class="feature-card" onclick="this.classList.add('clicked');setTimeout(()=>this.classList.remove('clicked'),200)">
+        <div class="feature-icon"><span>⚡</span></div>
+        <h3>FAST SHIPPING</h3>
+        <p>Worldwide delivery in 10-15 days</p>
+      </div>
+      <div class="feature-card" onclick="this.classList.add('clicked');setTimeout(()=>this.classList.remove('clicked'),200)">
+        <div class="feature-icon"><span>💎</span></div>
+        <h3>PREMIUM QUALITY</h3>
+        <p>Professional-grade beads with coating</p>
+      </div>
+      <div class="feature-card" onclick="this.classList.add('clicked');setTimeout(()=>this.classList.remove('clicked'),200)">
+        <div class="feature-icon"><span>🎨</span></div>
+        <h3>FULL CUSTOM</h3>
+        <p>Upload any image, we pixelate it</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="holy-section products" id="products">
+    <div class="section-header">
+      <span class="label yellow">🔥 HOT ITEMS</span>
+      <h2>BEST SELLERS</h2>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img" style="--bg:linear-gradient(135deg,#FFE600,#FFB800)">
+          <span class="emoji">🍄</span>
+          <span class="tag hot">HOT</span>
+        </div>
+        <div class="product-info">
+          <h3>Mario Mushroom Keychain</h3>
+          <div class="product-row">
+            <span class="price">$18.00</span>
+            <button class="cart-btn" onclick="event.stopPropagation(); addCart(this)">🛒</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="product-card">
+        <div class="product-img" style="--bg:linear-gradient(135deg,#FF6B9D,#C44569)">
+          <span class="emoji">⚡</span>
+          <span class="tag new">NEW</span>
+        </div>
+        <div class="product-info">
+          <h3>Pikachu Sprite</h3>
+          <div class="product-row">
+            <span class="price">$22.00</span>
+            <button class="cart-btn" onclick="event.stopPropagation(); addCart(this)">🛒</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="product-card">
+        <div class="product-img" style="--bg:linear-gradient(135deg,#4ECDC4,#44A3AA)">
+          <span class="emoji">🎮</span>
+          <span class="tag rare">RARE</span>
+        </div>
+        <div class="product-info">
+          <h3>Retro Controller</h3>
+          <div class="product-row">
+            <span class="price">$28.00</span>
+            <button class="cart-btn" onclick="event.stopPropagation(); addCart(this)">🛒</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="product-card">
+        <div class="product-img" style="--bg:linear-gradient(135deg,#FFD93D,#FFA502)">
+          <span class="emoji">⭐</span>
+          <span class="tag sale">SALE</span>
+        </div>
+        <div class="product-info">
+          <h3>Star Power</h3>
+          <div class="product-row">
+            <span class="price">$15.00</span>
+            <button class="cart-btn" onclick="event.stopPropagation(); addCart(this)">🛒</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOUNT ZONE -->
+  <section class="discount" id="discount">
+    <div class="sale-bg">SALE</div>
+    <div class="section-header light">
+      <span class="label">⚡ FLASH SALE</span>
+      <h2>DISCOUNT ZONE</h2>
+    </div>
+    <div class="discount-grid">
+      <div class="discount-card">
+        <div class="discount-badge">-30%</div>
+        <div class="discount-img" style="--bg:linear-gradient(135deg,#FFE600,#FFB800)">🎁</div>
+        <h3>DIY STARTER KIT</h3>
+        <div class="price-row">
+          <span class="old">$45.00</span>
+          <span class="new">$31.50</span>
+        </div>
+        <div class="countdown">
+          <div><span>02</span><small>HOURS</small></div>
+          <div><span>45</span><small>MINS</small></div>
+          <div><span>30</span><small>SECS</small></div>
+        </div>
+        <button class="grab-btn">GRAB NOW →</button>
+      </div>
+      
+      <div class="discount-card">
+        <div class="discount-badge">-50%</div>
+        <div class="discount-img" style="--bg:linear-gradient(135deg,#FF6B9D,#C44569)">🗝️</div>
+        <h3>MYSTERY KEYCHAIN</h3>
+        <div class="price-row">
+          <span class="old">$20.00</span>
+          <span class="new">$10.00</span>
+        </div>
+        <div class="countdown">
+          <div><span>12</span><small>HOURS</small></div>
+          <div><span>30</span><small>MINS</small></div>
+          <div><span>00</span><small>SECS</small></div>
+        </div>
+        <button class="grab-btn">GRAB NOW →</button>
+      </div>
+      
+      <div class="discount-card">
+        <div class="discount-badge">-25%</div>
+        <div class="discount-img" style="--bg:linear-gradient(135deg,#4ECDC4,#44A3AA)">🖼️</div>
+        <h3>CUSTOM PORTRAIT</h3>
+        <div class="price-row">
+          <span class="old">$60.00</span>
+          <span class="new">$45.00</span>
+        </div>
+        <div class="countdown">
+          <div><span>24</span><small>HOURS</small></div>
+          <div><span>00</span><small>MINS</small></div>
+          <div><span>00</span><small>SECS</small></div>
+        </div>
+        <button class="grab-btn">GRAB NOW →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="community" id="community">
+    <div class="section-header">
+      <span class="label cyan">👥 JOIN THE FUN</span>
+      <h2>PLAYER COMMUNITY</h2>
+    </div>
+    <div class="community-grid">
+      <div class="community-card">
+        <div class="community-header" style="--bg:linear-gradient(135deg,#FF2D7D,#9D4EDD)">
+          <span class="badge">LIVE</span>
+          <span class="icon">🏆</span>
+        </div>
+        <div class="community-body">
+          <h3>WEEKLY CHALLENGE</h3>
+          <p>Create pixel art and win exclusive prizes!</p>
+          <div class="stats">🔥 234 entries • ⏰ 3 days left</div>
+          <div class="leaderboard">
+            <div class="leader-item">
+              <span class="rank">#1</span>
+              <span class="avatar">👑</span>
+              <span class="name">PixelMaster_99</span>
+              <span class="score">2,450</span>
+            </div>
+            <div class="leader-item">
+              <span class="rank">#2</span>
+              <span class="avatar">🎨</span>
+              <span class="name">BeadQueen</span>
+              <span class="score">2,180</span>
+            </div>
+          </div>
+          <button class="community-btn">JOIN CHALLENGE →</button>
+        </div>
+      </div>
+      
+      <div class="community-card">
+        <div class="community-header" style="--bg:linear-gradient(135deg,#00D9FF,#4ECDC4)">
+          <span class="badge">NEW</span>
+          <span class="icon">📸</span>
+        </div>
+        <div class="community-body">
+          <h3>SHOWCASE GALLERY</h3>
+          <p>Discover amazing creations from our community</p>
+          <div class="stats">👁️ 12.5k views • ❤️ 892 likes</div>
+          <div class="gallery-preview">
+            <div>🍄</div><div>⚡</div><div>🎮</div>
+          </div>
+          <button class="community-btn">EXPLORE →</button>
+        </div>
+      </div>
+      
+      <div class="community-card">
+        <div class="community-header" style="--bg:linear-gradient(135deg,#FFE600,#FFA502)">
+          <span class="badge">HOT</span>
+          <span class="icon">💬</span>
+        </div>
+        <div class="community-body">
+          <h3>TIPS & TRICKS</h3>
+          <p>Learn from the pros with weekly tutorials</p>
+          <div class="stats">📚 45 tutorials • 🎓 Beginner friendly</div>
+          <div class="tutorial-bar">
+            <div class="bar-label">Latest: Ironing Techniques</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
+            <div class="bar-time">15 min watch</div>
+          </div>
+          <button class="community-btn">START LEARNING →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="custom">
+    <div class="cta-particles">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <h2>READY TO CREATE?</h2>
+    <p>Transform your favorite characters into tangible bead masterpieces!</p>
+    <a href="/pages/custom" class="cta-btn">START CUSTOM ORDER →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="holy-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>HOLY MOLY</h3>
+        <p>Handmade pixel art for gamers. Made with 💛 and thousands of beads.</p>
+        <div class="socials">
+          <a href="#">📸</a><a href="#">🐦</a><a href="#">📺</a><a href="#">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>SHOP</h4>
+        <ul><li><a href="/collections/all">Keychains</a></li><li><a href="#">DIY Kits</a></li><li><a href="#">Custom Art</a></li><li><a href="#">Sale</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>SUPPORT</h4>
+        <ul><li><a href="#">Shipping</a></li><li><a href="#">FAQ</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <ul><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-copy">© 2024 HOLY MOLY BEADS — INSERT COIN TO CONTINUE...</div>
+  </footer>
+</div>
+
+<script>
+// Loading Animation
+const pixelGrid = document.getElementById('pixelGrid');
+const pattern = [0,1,2,3,8,9,10,11,16,17,18,19,24,25,26,27,33,34,41,42,49,50,56,57,58,59];
+for(let i=0; i<64; i++){
+  const dot = document.createElement('div');
+  dot.className = 'pixel-dot' + (pattern.includes(i)?' active':'');
+  dot.style.animationDelay = Math.random()*1.5 + 's';
+  pixelGrid.appendChild(dot);
+}
+setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},2500);
+
+// 3D Mascot Tilt
+const box = document.getElementById('mascotBox');
+const mascot = document.getElementById('mascot');
+box.addEventListener('mousemove',(e)=>{
+  const rect = box.getBoundingClientRect();
+  const x = (e.clientX - rect.left - rect.width/2)/10;
+  const y = (e.clientY - rect.top - rect.height/2)/10;
+  mascot.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+});
+box.addEventListener('mouseleave',()=>{mascot.style.transform=''});
+
+// Cart Animation
+function addCart(btn){
+  btn.innerHTML = '✓';
+  btn.style.background = '#00D9FF';
+  btn.style.transform = 'scale(1.2)';
+  setTimeout(()=>{
+    btn.innerHTML = '🛒';
+    btn.style.background = '';
+    btn.style.transform = '';
+  },1000);
+}
+
+// Scroll Reveal
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+},{threshold:0.1});
+document.querySelectorAll('.feature-card,.product-card,.discount-card,.community-card').forEach(el=>{
+  observer.observe(el);
+});
+</script>
